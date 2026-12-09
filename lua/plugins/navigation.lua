@@ -1,6 +1,3 @@
--- Tmux navigator
-require 'config.pane_keys'
-
 require('flash').setup {
   modes = {
     char = {

@@ -1,6 +1,18 @@
 # nvim-config
 
-Neovim 0.12+ config for [zenodea/dotfiles](https://github.com/zenodea/dotfiles). `init.lua` activates five plugins using `vim.pack`; their revisions are in `nvim-pack-lock.json`.
+Neovim 0.12+ config for [zenodea/dotfiles](https://github.com/zenodea/dotfiles). Only `nvim-treesitter` is managed by `vim.pack`, pinned in `nvim-pack-lock.json`.
+
+## Vendored plugins
+
+Neovim loads these local packages directly from `pack/vendor/start/`:
+
+| Plugin | Upstream revision |
+|---|---|
+| Flash | [`b6346946`](https://github.com/folke/flash.nvim/tree/b6346946d10d07998efee029fb0f7a593806d0cd) |
+| Snacks (images) | [`882c996c`](https://github.com/folke/snacks.nvim/tree/882c996cf28183f4d63640de0b4c02ec886d01f2) |
+| Gitsigns | [`31d6fb2d`](https://github.com/lewis6991/gitsigns.nvim/tree/31d6fb2d618bca1482b9f274751ead5f03461408) |
+
+Each directory contains unmodified upstream `lua/`, `doc/`, `README.md`, `LICENSE`, and any `plugin/` and `queries/` directories. Snacks also includes `docs/examples/` for its config API. To update one plugin, replace these paths from a single upstream revision, regenerate its `doc/tags` with `:helptags`, and update this table. On an existing install, move retired plugin checkouts out of `stdpath('data')/site/pack/core/opt/` **before** starting Neovim or `vim.pack` will add them back to the lockfile.
 
 ## Mini modules
 

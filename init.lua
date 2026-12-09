@@ -5,10 +5,6 @@ require 'config.autocmds'
 require('config.rex').setup()
 
 vim.pack.add({
-  'https://github.com/christoomey/vim-tmux-navigator.git',
-  'https://github.com/folke/flash.nvim.git',
-  'https://github.com/folke/snacks.nvim.git',
-  'https://github.com/lewis6991/gitsigns.nvim.git',
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter.git', version = 'main' },
 }, { confirm = false })
 
