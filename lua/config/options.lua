@@ -23,6 +23,15 @@ opt.ignorecase = true
 opt.smartcase = true
 opt.inccommand = 'split'
 
+-- Ask attached servers asynchronously; keep open-buffer words available without one.
+opt.autocomplete = true
+opt.autocompletedelay = 0
+opt.complete = { 'Fv:lua.vim.lsp.omnifunc', "Fv:lua.require'config.completion'.words" }
+opt.completeopt = { 'menuone', 'noselect', 'fuzzy' }
+opt.completeitemalign = { 'kind', 'abbr', 'menu' }
+opt.pumheight = 5
+opt.pumborder = 'rounded'
+
 -- Appearance
 opt.termguicolors = true
 opt.signcolumn = 'yes'

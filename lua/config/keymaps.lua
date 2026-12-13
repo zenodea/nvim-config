@@ -38,6 +38,18 @@ keymap({ 'n', 'v' }, '<leader>d', '"_d')
 -- Ctrl+C as Escape
 keymap('i', '<C-c>', '<Esc>')
 
+-- Browse suggestions without changing the typed text until Tab accepts one.
+for key, arrow in pairs { ['<C-j>'] = '<Down>', ['<C-k>'] = '<Up>' } do
+  keymap('i', key, function() return vim.fn.pumvisible() == 1 and arrow or key end, { expr = true })
+end
+keymap('i', '<Tab>', function()
+  if vim.fn.pumvisible() == 1 then
+    return vim.fn.complete_info({ 'selected' }).selected == -1 and '<Down><C-y>' or '<C-y>'
+  end
+  if vim.snippet.active({ direction = 1 }) then return '<Cmd>lua vim.snippet.jump(1)<CR>' end
+  return '<Tab>'
+end, { expr = true, silent = true })
+
 -- Disable Q
 keymap('n', 'Q', '<nop>')
 

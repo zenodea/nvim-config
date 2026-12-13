@@ -14,7 +14,7 @@ local function apply()
   end
 
   require('mini.base16').setup { palette = theme.palette, use_cterm = true }
-  vim.cmd 'hi Normal guibg=NONE | hi NormalNC guibg=NONE | hi SignColumn guibg=NONE | hi EndOfBuffer guibg=NONE'
+  vim.cmd 'hi Normal guibg=NONE | hi NormalNC guibg=NONE | hi SignColumn guibg=NONE ctermbg=NONE | hi EndOfBuffer guibg=NONE'
   local p = theme.palette
   for group, spec in pairs {
     MiniStatuslineModeNormal = { fg = p.base0D, bold = true },
@@ -27,6 +27,12 @@ local function apply()
     MiniStatuslineFilename = { fg = p.base03 },
     MiniStatuslineFileinfo = { fg = p.base03 },
     MiniStatuslineInactive = { fg = p.base03 },
+    Pmenu = { fg = p.base05 },
+    PmenuBorder = { fg = p.base03 },
+    PmenuExtra = { fg = p.base03 },
+    PmenuSel = { fg = p.base05, bg = p.base02 },
+    PmenuMatch = { fg = p.base0E, bold = true },
+    PmenuMatchSel = { fg = p.base0E, bg = p.base02, bold = true },
   } do
     vim.api.nvim_set_hl(0, group, spec)
   end
@@ -44,6 +50,11 @@ local function apply()
     'LineNrBelow',
     'CursorLineNr',
     'CursorLineSign',
+    'GitSignsAdd',
+    'GitSignsChange',
+    'GitSignsDelete',
+    'GitSignsUntracked',
+    'WinSeparator',
     'MiniClueTitle',
     'MiniPickBorderBusy',
     'MiniPickBorderText',

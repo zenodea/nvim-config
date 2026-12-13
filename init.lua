@@ -11,6 +11,7 @@ vim.pack.add({
 require 'plugins.mini'
 require 'plugins.image'
 require 'plugins.treesitter'
+require 'config.lsp'
 require 'plugins.navigation'
 require 'plugins.git'
 require('vim._core.ui2').enable()
